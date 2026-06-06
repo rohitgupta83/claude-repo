@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Latest 10 Accounts" icon-name="standard:account">
+        <template lwc:if={isLoading}>
+            <div class="slds-align_absolute-center slds-p-around_medium">
+                <lightning-spinner alternative-text="Loading accounts" size="small"></lightning-spinner>
+            </div>
+        </template>
+        <template lwc:if={accounts}>
+            <lightning-datatable
+                key-field="Id"
+                data={accounts}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </template>
+    </lightning-card>
+</template>

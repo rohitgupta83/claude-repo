@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Cannot_Be_Blank</fullName>
+    <active>true</active>
+    <description>Ensures the Email field is not blank on a Candidate record.</description>
+    <errorConditionFormula>ISBLANK(Email__c) &amp;&amp; NOT(Is_Archived__c)</errorConditionFormula>
+    <errorMessage>Email field cannot be blank.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Salesforce__get_username",
+      "mcp__Salesforce__list_all_orgs",
+      "mcp__Salesforce__run_soql_query",
+      "mcp__Salesforce__deploy_metadata",
+      "mcp__Salesforce__run_code_analyzer",
+      "mcp__Salesforce__query_code_analyzer_results",
+      "PowerShell(powershell -ExecutionPolicy ByPass -c \"irm https://astral.sh/uv/install.ps1 | iex\")"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "Salesforce",
+    "mcp-atlassian",
+    "github"
+  ]
+}

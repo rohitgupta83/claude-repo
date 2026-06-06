@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "Salesforce": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@salesforce/mcp",
+        "--orgs",
+        "DEFAULT_TARGET_ORG",
+        "--toolsets",
+        "all"
+      ]
+    },
+    "mcp-atlassian": {
+          "command": "uvx",
+          "args": [
+            "mcp-atlassian"
+          ],
+          "env": {
+            "JIRA_URL": "https://rohit-kumar-gupta.atlassian.net",
+            "JIRA_USERNAME": "guptr494@gmail.com",
+            "JIRA_API_TOKEN": "ATCTT3xFfGN0S32jlOnzd4izOFvKu3wa84hxs7Z_gWIZ-TeFWMqckevyUN8tYqJ5ME-W3LYwrlT9iL7kOezWCP3UCtIfwJmVNKP4OuVzJIsUd0lR3WeWCafY4u6T7hzZnWfHgUi2hcx7pv93S-s9IHzK6r3ukNaLhcKlxsvARRVffS0yZK8Lk00=483967BF"
+          }
+        },
+        "github": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-github"
+          ],
+          "env": {
+            "GITHUB_PERSONAL_ACCESS_TOKEN": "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"
+          }
+        }
+
+  }
+}

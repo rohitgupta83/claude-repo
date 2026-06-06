@@ -1,0 +1,74 @@
+<template>
+    <lightning-card title="Opportunities by Stage" icon-name="standard:opportunity">
+        <div slot="actions">
+            <lightning-button-group>
+                <lightning-button
+                    label="Count"
+                    variant={countVariant}
+                    data-value="count"
+                    onclick={handleViewToggle}>
+                </lightning-button>
+                <lightning-button
+                    label="Amount ($)"
+                    variant={amountVariant}
+                    data-value="amount"
+                    onclick={handleViewToggle}>
+                </lightning-button>
+            </lightning-button-group>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <template lwc:if={isLoading}>
+                <div class="slds-align_absolute-center slds-m-vertical_x-large">
+                    <lightning-spinner alternative-text="Loading opportunities" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:elseif={hasError}>
+                <div class="slds-notify slds-notify_alert slds-theme_error slds-m-around_small" role="alert">
+                    <lightning-icon
+                        icon-name="utility:error"
+                        variant="inverse"
+                        size="x-small"
+                        class="slds-m-right_x-small">
+                    </lightning-icon>
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template lwc:elseif={hasData}>
+                <div class="chart-scroll-wrapper">
+                    <div class="chart-bars" role="list" aria-label="Opportunities grouped by stage">
+                        <template for:each={chartData} for:item="bar">
+                            <div key={bar.stageName} class="bar-column" role="listitem" aria-label={bar.ariaLabel}>
+                                <span class="bar-value">{bar.displayValue}</span>
+                                <div class="bar-area">
+                                    <div
+                                        class="bar"
+                                        style={bar.barStyle}
+                                        title={bar.tooltip}>
+                                    </div>
+                                </div>
+                                <span class="bar-label" title={bar.stageName}>{bar.stageName}</span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                <div class="chart-summary slds-m-top_small slds-text-align_center">
+                    <p class="slds-text-body_small slds-text-color_weak">
+                        <strong>{totalOpportunities}</strong> total opportunities &nbsp;&middot;&nbsp;
+                        <strong>{totalAmountFormatted}</strong> total pipeline
+                    </p>
+                </div>
+            </template>
+
+            <template lwc:else>
+                <div class="slds-m-vertical_large slds-text-align_center">
+                    <p class="slds-text-body_regular slds-text-color_weak slds-m-top_medium">
+                        No opportunities found.
+                    </p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

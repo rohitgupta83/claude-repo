@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <description>Sales App Home Page featuring the Opportunity Dashboard component.</description>
+    <masterLabel>Sales Home</masterLabel>
+    <pageTemplate>HomePage_Default</pageTemplate>
+    <type>HomePage</type>
+    <flexiPageRegions>
+        <componentInstances>
+            <componentInstanceProperties/>
+            <componentName>c:opportunityDashboard</componentName>
+        </componentInstances>
+        <mode>Append</mode>
+        <name>main</name>
+        <type>Region</type>
+    </flexiPageRegions>
+</FlexiPage>
